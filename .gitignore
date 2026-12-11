@@ -1,0 +1,17 @@
+# Dependencies (reinstall with npm install)
+node_modules/
+
+# Bundled binaries (too big for GitHub; node is 113 MB)
+bin/node
+bin/ffmpeg
+
+# Your data, keys and tokens live outside app/ in Library/ — never commit them
+Library/
+*.json.bak
+settings.json
+client_secret*.json
+.env
+.env.*
+
+# macOS
+.DS_Store

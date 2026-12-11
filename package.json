@@ -1,0 +1,14 @@
+{
+  "name": "milo-hub",
+  "version": "2.25.0",
+  "private": true,
+  "description": "Milo Hub \u2014 beat library, YouTube auto-posting and BeatStars prep",
+  "main": "server.js",
+  "dependencies": {
+    "@googleapis/youtube": "^40.1.1",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "music-metadata": "^7.14.0",
+    "sharp": "0.33.5"
+  }
+}

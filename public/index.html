@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Milo Hub">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>Milo Hub</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="mtop"><button class="iconbtn" id="mMenu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b id="mTitle">Milo Hub</b><img class="logo" src="/logo.png" alt=""></div>
+<div class="side-back" id="sideBack"></div>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><img class="mark logo" src="/logo.png" alt=""><b>Milo Hub</b></div>
+    <nav id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="drawer" id="drawer"></div>
+<div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
+<div class="toasts" id="toasts"></div>
+<footer class="player">
+  <img id="pCover" alt="">
+  <div class="p-meta"><b id="pName">Nothing playing</b><small id="pSub">Pick a beat from your library</small></div>
+  <div class="p-ctrl">
+    <button id="pPrev" title="Previous"><svg class="i" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16zM5 19V5"/></svg></button>
+    <button id="pPlay" class="big" title="Play / pause"></button>
+    <button id="pNext" title="Next"><svg class="i" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4zM19 5v14"/></svg></button>
+  </div>
+  <div class="p-seek"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
+  <input type="range" id="pVol" min="0" max="100" value="85" title="Volume">
+  <audio id="audio" preload="metadata"></audio>
+</footer>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+<script src="views.js"></script>
+<script src="business.js"></script>
+<script src="insights.js"></script>
+<script src="projects.js"></script>
+<script src="outreach.js"></script>
+<script src="learn-data.js"></script>
+<script src="learn.js"></script>
+</body>
+</html>
