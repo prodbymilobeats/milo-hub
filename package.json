@@ -1,6 +1,6 @@
 {
   "name": "milo-hub",
-  "version": "2.26.0",
+  "version": "2.27.0",
   "private": true,
   "description": "Milo Hub \u2014 beat library, YouTube auto-posting and BeatStars prep",
   "main": "server.js",

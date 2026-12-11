@@ -567,13 +567,16 @@ app.post('/api/igpost/drop', upload.array('files', 300), wrap(async (req, res) =
 app.post('/api/igpost/folder', wrap(async (req, res) => res.json(await igpost.addFolder(expand(req.body.path)))));
 app.post('/api/igpost/schedule', wrap(async (req, res) => res.json({ n: igpost.schedule(req.body.ids || [], req.body.mode, req.body.plan, req.body.at) })));
 app.post('/api/igpost/plan-preview', wrap(async (req, res) => res.json(igpost.slots(Number(req.body.count || 1), req.body.plan))));
-app.post('/api/igpost/caption', wrap(async (req, res) => { store.updateSettings({ igCaption: String(req.body.text ?? '').slice(0, 2200) }); res.json(igpost.state()); }));
+app.post('/api/igpost/defaults', wrap(async (req, res) => { igpost.setDefaults(req.body || {}); res.json(igpost.state()); }));
+app.post('/api/igpost/combine', wrap(async (req, res) => res.json(igpost.combine(req.body.ids || []))));
+app.post('/api/igpost/bulk', wrap(async (req, res) => res.json({ n: igpost.bulk(req.body.ids || [], req.body.patch || {}) })));
 app.post('/api/igpost/clear-posted', wrap(async (req, res) => { igpost.clearPosted(); res.json(igpost.state()); }));
 app.get('/api/igpost/thumb/:id', wrap(async (req, res) => { const f = await igpost.ensureThumb(req.params.id); if (!f) return res.status(404).end(); res.set('Cache-Control', 'max-age=3600'); res.sendFile(f); }));
+app.post('/api/igpost/:id/split', wrap(async (req, res) => { igpost.split(req.params.id); res.json({ ok: true }); }));
 app.post('/api/igpost/:id/unschedule', wrap(async (req, res) => res.json(igpost.unschedule(req.params.id))));
+app.post('/api/igpost/:id/reschedule', wrap(async (req, res) => res.json(igpost.reschedule(req.params.id, req.body.at))));
 app.post('/api/igpost/:id/retry', wrap(async (req, res) => res.json(igpost.retry(req.params.id))));
 app.post('/api/igpost/:id/move', wrap(async (req, res) => { igpost.move(req.params.id, Number(req.body.dir)); res.json({ ok: true }); }));
-app.get('/api/igpost/:id/caption', wrap(async (req, res) => { const it = igpost.state().items.find(x => x.id === req.params.id); if (!it) throw new Error('Not found'); res.json({ text: igpost.captionFor(it) }); }));
 app.patch('/api/igpost/:id', wrap(async (req, res) => res.json(igpost.update(req.params.id, req.body || {}))));
 app.delete('/api/igpost/:id', wrap(async (req, res) => { igpost.remove(req.params.id); res.json({ ok: true }); }));
 app.get('/api/outreach', wrap(async (req, res) => res.json({ ...outreach.read(), genres: outreach.GENRES, countries: outreach.DEFAULT_COUNTRIES })));

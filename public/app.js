@@ -846,7 +846,7 @@ async function renderIgCard() {
       <li>In the Instagram app: Settings → <b>Account type and tools</b> → switch to a <b>Creator</b> (or Business) account. It's free and you can switch back.</li>
       <li>Go to <a href="https://developers.facebook.com/apps" target="_blank">developers.facebook.com/apps</a>, log in with Facebook, and click <b>Create app</b>. Choose the use case that manages messaging & content on Instagram, app type <b>Business</b>. Name it "Milo Hub".</li>
       <li>In the app: <b>Instagram → API setup with Instagram business login</b>. Under "Generate access tokens", click <b>Add account</b> and log in to the Instagram account.</li>
-      <li>Click <b>Generate token</b> next to the account. Tick every permission, including <b>instagram_content_publish</b> (that one lets Milo Hub post your Reels), and copy the long token.</li>
+      <li>Click <b>Generate token</b> next to the account. Tick every permission, including <b>instagram_content_publish</b> (posting), <b>instagram_manage_comments</b> (first comment), and for photo posts <b>pages_manage_posts</b> + <b>pages_read_engagement</b>. Copy the long token.</li>
       <li>Paste it here.</li>
     </ol>
     <div style="display:flex;gap:8px"><input class="input" id="igTok" placeholder="Paste the access token" autocomplete="off"><input class="input" id="igId" placeholder="Account ID (e.g. 17841…)" style="max-width:230px" autocomplete="off"><button class="btn primary" id="igAdd">Connect</button></div>
