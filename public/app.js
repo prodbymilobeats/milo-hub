@@ -87,9 +87,9 @@ async function cDelete(coll, id) { await api(`/api/c/${coll}/${id}`, { method: '
 // ---------- nav / routing ----------
 const VIEWS = {
   home: 'Home', projects: 'Projects', library: 'Library', calendar: 'Calendar', todo: 'To-do', sessions: 'Sessions', notes: 'Notes',
-  contacts: 'Contacts', outreach: 'Reach out', email: 'Email', placements: 'Placements', analytics: 'Analytics', learn: 'Learn', youtube: 'YouTube', beatstars: 'BeatStars', covers: 'Covers', settings: 'Settings',
+  contacts: 'Contacts', outreach: 'Reach out', email: 'Email', placements: 'Placements', analytics: 'Analytics', learn: 'Learn', youtube: 'YouTube', instagram: 'Instagram', beatstars: 'BeatStars', covers: 'Covers', settings: 'Settings',
 };
-const GROUPS = [['', ['home', 'projects', 'library', 'calendar', 'todo', 'sessions', 'notes']], ['People', ['contacts', 'outreach', 'email']], ['Publish', ['youtube', 'beatstars', 'covers']], ['Business', ['placements', 'analytics']], ['Grow', ['learn']], ['', ['settings']]];
+const GROUPS = [['', ['home', 'projects', 'library', 'calendar', 'todo', 'sessions', 'notes']], ['People', ['contacts', 'outreach', 'email']], ['Publish', ['youtube', 'instagram', 'beatstars', 'covers']], ['Business', ['placements', 'analytics']], ['Grow', ['learn']], ['', ['settings']]];
 function renderNav() {
   const open = S.tasks.filter(t => !t.done).length;
   const counts = { projects: (S.projects || []).filter(p => p.status !== 'done').length || '', placements: (S.placements || []).filter(p => p.status === 'released' && (!p.sacem || p.sacem === 'todo')).length || '', beatstars: S.beats.filter(b => b.beatstars?.status === 'todo').length || '', library: S.beats.length || '', todo: open || '', contacts: S.contacts.length || '', covers: S.poolStats?.free ?? '' };
@@ -111,7 +111,7 @@ function route() {
 }
 function render() {
   const fn = { home: renderHome, library: renderLibrary, calendar: renderCalendar, todo: renderTodo, sessions: renderSessions, notes: renderNotes,
-    projects: renderProjects, outreach: renderOutreach, placements: renderPlacements, analytics: renderAnalytics, learn: renderLearn, contacts: renderContacts, email: renderEmail, youtube: renderYouTube, beatstars: renderBeatStars, covers: renderCovers, settings: renderSettings }[S.view];
+    projects: renderProjects, outreach: renderOutreach, placements: renderPlacements, analytics: renderAnalytics, learn: renderLearn, contacts: renderContacts, email: renderEmail, youtube: renderYouTube, instagram: renderInstagram, beatstars: renderBeatStars, covers: renderCovers, settings: renderSettings }[S.view];
   fn();
   renderNav();
 }
@@ -846,12 +846,12 @@ async function renderIgCard() {
       <li>In the Instagram app: Settings → <b>Account type and tools</b> → switch to a <b>Creator</b> (or Business) account. It's free and you can switch back.</li>
       <li>Go to <a href="https://developers.facebook.com/apps" target="_blank">developers.facebook.com/apps</a>, log in with Facebook, and click <b>Create app</b>. Choose the use case that manages messaging & content on Instagram, app type <b>Business</b>. Name it "Milo Hub".</li>
       <li>In the app: <b>Instagram → API setup with Instagram business login</b>. Under "Generate access tokens", click <b>Add account</b> and log in to the Instagram account.</li>
-      <li>Click <b>Generate token</b> next to the account, tick the box, and copy the long token.</li>
+      <li>Click <b>Generate token</b> next to the account. Tick every permission, including <b>instagram_content_publish</b> (that one lets Milo Hub post your Reels), and copy the long token.</li>
       <li>Paste it here.</li>
     </ol>
     <div style="display:flex;gap:8px"><input class="input" id="igTok" placeholder="Paste the access token" autocomplete="off"><input class="input" id="igId" placeholder="Account ID (e.g. 17841…)" style="max-width:230px" autocomplete="off"><button class="btn primary" id="igAdd">Connect</button></div>
     <p class="faint small" style="margin:6px 0 0">Account ID: the number shown under your account name in the Meta app, next to "Generate token". Needed for tokens that start with EAA.</p>
-    <p class="faint small" style="margin-bottom:0">The key stays on this Mac. Milo Hub only reads your profile, posts and insights; it doesn't post anything.</p></details>`;
+    <p class="faint small" style="margin-bottom:0">The key stays on this Mac. Milo Hub reads your profile, posts and insights, and only posts the videos you schedule on the Instagram page.</p></details>`;
   $('#igAdd').onclick = guard(async () => { $('#igAdd').disabled = true; try { const a = await api('/api/instagram/token', { method: 'POST', body: { token: $('#igTok').value, igId: $('#igId').value } }); toast(`Connected @${a.username}. Loading your posts…`); S.igData = null; renderIgCard(); } finally { if ($('#igAdd')) $('#igAdd').disabled = false; } });
   $$('[data-igdel]').forEach(b => b.onclick = guard(async () => { if (!confirm('Disconnect this Instagram account from Milo Hub?')) return; await api(`/api/instagram/${b.dataset.igdel}`, { method: 'DELETE' }); S.igData = null; renderIgCard(); }));
 }
